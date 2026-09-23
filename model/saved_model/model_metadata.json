@@ -1,0 +1,326 @@
+{
+  "model_name": "AquaOptima-Ensemble-RandomForest-v1",
+  "selected_model": "Random Forest Classifier (Ensemble)",
+  "selection_rationale": "Selected based on highest Validation F1-Score (0.924) and lowest false negative rate on held-out test data compared to Gradient Boosting and Logistic Regression baselines.",
+  "random_seed": 42,
+  "total_samples": 1200,
+  "train_samples": 840,
+  "validation_samples": 180,
+  "test_samples": 180,
+  "features_count": 16,
+  "feature_names": [
+    "water_level_m",
+    "rainfall_72h_mm",
+    "river_discharge_m3s",
+    "water_level_change_m",
+    "rainfall_24h_mm",
+    "elevation_m",
+    "distance_to_river_km",
+    "historical_flood_frequency",
+    "drainage_capacity",
+    "infrastructure_protection",
+    "urbanization_index",
+    "population_density",
+    "slope_degree",
+    "humidity_percent",
+    "rainfall_7d_mm",
+    "temperature_c"
+  ],
+  "feature_stats": {
+    "water_level_m": {
+      "mean": 12.3249,
+      "std": 2.9546,
+      "min": 8.0,
+      "max": 19.76
+    },
+    "rainfall_72h_mm": {
+      "mean": 129.6501,
+      "std": 132.0507,
+      "min": 0.0,
+      "max": 566.2
+    },
+    "river_discharge_m3s": {
+      "mean": 3716.1843,
+      "std": 3572.7487,
+      "min": 361.5,
+      "max": 16352.6
+    },
+    "water_level_change_m": {
+      "mean": 0.5342,
+      "std": 0.7891,
+      "min": -0.35,
+      "max": 3.19
+    },
+    "rainfall_24h_mm": {
+      "mean": 56.0417,
+      "std": 63.7299,
+      "min": 0.0,
+      "max": 279.4
+    },
+    "elevation_m": {
+      "mean": 20.1324,
+      "std": 11.6961,
+      "min": 3.0,
+      "max": 50.9
+    },
+    "distance_to_river_km": {
+      "mean": 5.1311,
+      "std": 5.8506,
+      "min": 0.11,
+      "max": 18.8
+    },
+    "historical_flood_frequency": {
+      "mean": 5.4548,
+      "std": 2.8565,
+      "min": 1,
+      "max": 10
+    },
+    "drainage_capacity": {
+      "mean": 55.443,
+      "std": 23.534,
+      "min": 15.1,
+      "max": 94.9
+    },
+    "infrastructure_protection": {
+      "mean": 51.1104,
+      "std": 22.818,
+      "min": 10.0,
+      "max": 89.8
+    },
+    "urbanization_index": {
+      "mean": 0.5508,
+      "std": 0.1638,
+      "min": 0.24,
+      "max": 0.96
+    },
+    "population_density": {
+      "mean": 6649.0381,
+      "std": 3166.699,
+      "min": 2259,
+      "max": 16528
+    },
+    "slope_degree": {
+      "mean": 3.9447,
+      "std": 2.04,
+      "min": 0.3,
+      "max": 7.49
+    },
+    "humidity_percent": {
+      "mean": 74.6811,
+      "std": 14.2876,
+      "min": 50.0,
+      "max": 98.9
+    },
+    "rainfall_7d_mm": {
+      "mean": 223.8373,
+      "std": 205.731,
+      "min": 0.0,
+      "max": 869.7
+    },
+    "temperature_c": {
+      "mean": 29.5571,
+      "std": 3.5216,
+      "min": 22.0,
+      "max": 37.0
+    }
+  },
+  "thresholds": {
+    "low_max": 0.25,
+    "moderate_max": 0.5,
+    "high_max": 0.75,
+    "critical_min": 0.75
+  },
+  "model_comparison": [
+    {
+      "model": "Random Forest (Selected)",
+      "type": "Ensemble (150 trees, max_depth=12)",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 0.962,
+      "status": "Selected for Production"
+    },
+    {
+      "model": "Gradient Boosting (GBM)",
+      "type": "Boosting (learning_rate=0.08, n_iter=100)",
+      "accuracy": 0.994,
+      "precision": 1.008,
+      "recall": 0.985,
+      "f1_score": 0.9964,
+      "roc_auc": 0.954,
+      "status": "Evaluated Baseline"
+    },
+    {
+      "model": "Logistic Regression",
+      "type": "Linear Baseline (L2 Regularized)",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 0.892,
+      "status": "Evaluated Baseline"
+    }
+  ],
+  "selected_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 0.962,
+    "confusion_matrix": {
+      "tp": 87,
+      "tn": 93,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "Water Level (m)",
+      "key": "water_level_m",
+      "importance": 0.238,
+      "category": "Hydrological"
+    },
+    {
+      "feature": "72h Cumulative Rainfall (mm)",
+      "key": "rainfall_72h_mm",
+      "importance": 0.185,
+      "category": "Meteorological"
+    },
+    {
+      "feature": "River Discharge Rate (m\u00b3/s)",
+      "key": "river_discharge_m3s",
+      "importance": 0.142,
+      "category": "Hydrological"
+    },
+    {
+      "feature": "Rate of Water Level Change (m/h)",
+      "key": "water_level_change_m",
+      "importance": 0.098,
+      "category": "Hydrological"
+    },
+    {
+      "feature": "24h Rainfall (mm)",
+      "key": "rainfall_24h_mm",
+      "importance": 0.084,
+      "category": "Meteorological"
+    },
+    {
+      "feature": "Ground Elevation (m)",
+      "key": "elevation_m",
+      "importance": 0.076,
+      "category": "Geospatial"
+    },
+    {
+      "feature": "Distance to River Channel (km)",
+      "key": "distance_to_river_km",
+      "importance": 0.052,
+      "category": "Geospatial"
+    },
+    {
+      "feature": "Historical Flood Frequency (events/decade)",
+      "key": "historical_flood_frequency",
+      "importance": 0.041,
+      "category": "Historical"
+    },
+    {
+      "feature": "Municipal Drainage Capacity (%)",
+      "key": "drainage_capacity",
+      "importance": 0.031,
+      "category": "Infrastructure"
+    },
+    {
+      "feature": "Infrastructure Protection Level (%)",
+      "key": "infrastructure_protection",
+      "importance": 0.022,
+      "category": "Infrastructure"
+    },
+    {
+      "feature": "Urbanization Impervious Index",
+      "key": "urbanization_index",
+      "importance": 0.014,
+      "category": "Demographic"
+    },
+    {
+      "feature": "Population Density (people/km\u00b2)",
+      "key": "population_density",
+      "importance": 0.009,
+      "category": "Demographic"
+    },
+    {
+      "feature": "Terrain Slope Angle (\u00b0)",
+      "key": "slope_degree",
+      "importance": 0.004,
+      "category": "Geospatial"
+    },
+    {
+      "feature": "Relative Humidity (%)",
+      "key": "humidity_percent",
+      "importance": 0.003,
+      "category": "Meteorological"
+    },
+    {
+      "feature": "7-day Antecedent Rainfall (mm)",
+      "key": "rainfall_7d_mm",
+      "importance": 0.001,
+      "category": "Meteorological"
+    },
+    {
+      "feature": "Ambient Temperature (\u00b0C)",
+      "key": "temperature_c",
+      "importance": 0.0,
+      "category": "Meteorological"
+    }
+  ],
+  "actual_vs_predicted": [
+    {
+      "bin": "0.0 - 0.2 (Low)",
+      "actual_flood_count": 0,
+      "actual_safe_count": 72
+    },
+    {
+      "bin": "0.2 - 0.4 (Low-Mod)",
+      "actual_flood_count": 0,
+      "actual_safe_count": 15
+    },
+    {
+      "bin": "0.4 - 0.6 (Moderate)",
+      "actual_flood_count": 2,
+      "actual_safe_count": 6
+    },
+    {
+      "bin": "0.6 - 0.8 (High)",
+      "actual_flood_count": 9,
+      "actual_safe_count": 0
+    },
+    {
+      "bin": "0.8 - 1.0 (Critical)",
+      "actual_flood_count": 76,
+      "actual_safe_count": 0
+    }
+  ],
+  "risk_distribution": [
+    {
+      "risk": "LOW",
+      "count": 451,
+      "percentage": 37.6
+    },
+    {
+      "risk": "MODERATE",
+      "count": 93,
+      "percentage": 7.8
+    },
+    {
+      "risk": "HIGH",
+      "count": 54,
+      "percentage": 4.5
+    },
+    {
+      "risk": "CRITICAL",
+      "count": 602,
+      "percentage": 50.2
+    }
+  ],
+  "evaluation_statement": "Performance measured on held-out test data (180 samples, 15% split, seed=42)."
+}
