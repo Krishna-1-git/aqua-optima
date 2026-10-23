@@ -8,7 +8,7 @@ import { ModelPerformance } from "./components/ModelPerformance";
 import { DataExplorer } from "./components/DataExplorer";
 import { SafePlacesManager } from "./components/SafePlacesManager";
 import { DataSources } from "./components/DataSources";
-import { ReviewPaperView } from "./components/ReviewPaperView";
+import { LoginPage, AuthUser } from "./components/LoginPage";
 
 import { API } from "./services/api";
 import {
@@ -20,6 +20,16 @@ import {
 } from "./types";
 
 export default function App() {
+  // Authentication State: Normal User (no password) or Admin (admin / abc)
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
+    try {
+      const saved = localStorage.getItem("aquaoptima_auth_user");
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
   const [activeTab, setActiveTab] = useState<string>("overview");
   const [currentScenario, setCurrentScenario] = useState<string>("NORMAL CONDITIONS");
   const [isDemoLoading, setIsDemoLoading] = useState(false);
@@ -34,6 +44,24 @@ export default function App() {
   // Active prediction and Map Focus
   const [activePrediction, setActivePrediction] = useState<PredictionResult | null>(null);
   const [focusedCoord, setFocusedCoord] = useState<[number, number] | null>(null);
+
+  const handleLogin = (user: AuthUser) => {
+    setCurrentUser(user);
+    try {
+      localStorage.setItem("aquaoptima_auth_user", JSON.stringify(user));
+    } catch (e) {
+      console.error("Storage error", e);
+    }
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    try {
+      localStorage.removeItem("aquaoptima_auth_user");
+    } catch (e) {
+      console.error("Storage error", e);
+    }
+  };
 
   // Initial Data Load
   const loadInitialData = async () => {
@@ -139,6 +167,11 @@ export default function App() {
     }
   };
 
+  // If user is not authenticated, render Login Page
+  if (!currentUser) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
+
   const criticalAlertCount = alerts.filter((a) => a.level === "CRITICAL" && !a.read).length;
 
   return (
@@ -148,6 +181,8 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         criticalAlertCount={criticalAlertCount}
+        currentUser={currentUser}
+        onLogout={handleLogout}
       />
 
       {/* College Project Demo Scenario Bar */}
@@ -203,12 +238,11 @@ export default function App() {
             safePlaces={safePlaces}
             onRefresh={handleRefreshSafePlaces}
             onFocusLocation={handleFocusLocation}
+            userRole={currentUser.role}
           />
         )}
 
         {activeTab === "datasources" && <DataSources />}
-
-        {activeTab === "paper" && <ReviewPaperView />}
       </main>
 
       {/* Footer */}
